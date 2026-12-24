@@ -48,3 +48,8 @@ This is a research and competition engineering artifact. It is not a clinical or
 ## Build 02.5 hardening re-run
 
 The fail-closed notebook was re-audited and re-run after fixing embedded-string escaping. The run now binds overall PASS to E01/E02/E03, zero baseline exit, train/test ID disjointness, and required-artifact completeness. Verified receipt: `verdict=PASS`, `stage=COMPLETE`, `errors=[]`, `gates={E01:E02:E03:PASS}`, `hardening_checks` all true, archive size 278531 bytes. No submission was produced or uploaded.
+
+
+## Build 02.6 submission smoke test
+
+Local smoke test completed without Kaggle submission: `submission.parquet` exists, 1,749 bytes, columns exactly `id` and `model`, 3 rows, zero nulls, and unique IDs. This is a format/runtime check only; it is not a competition submission or leaderboard result.
