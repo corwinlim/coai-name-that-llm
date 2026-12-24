@@ -43,3 +43,8 @@ The notebook writes all temporary artifacts to `/kaggle/working`. It does not up
 ## Boundaries
 
 This is a research and competition engineering artifact. It is not a clinical or production deployment. Kaggle raw data, generated OOF files, status receipts, and ZIP evidence are not committed to this repository.
+
+
+## Build 02.5 hardening re-run
+
+The fail-closed notebook was re-audited and re-run after fixing embedded-string escaping. The run now binds overall PASS to E01/E02/E03, zero baseline exit, train/test ID disjointness, and required-artifact completeness. Verified receipt: `verdict=PASS`, `stage=COMPLETE`, `errors=[]`, `gates={E01:E02:E03:PASS}`, `hardening_checks` all true, archive size 278531 bytes. No submission was produced or uploaded.
