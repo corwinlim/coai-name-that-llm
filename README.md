@@ -66,3 +66,6 @@ Build 03 is an offline, evidence-first ablation stage. The selection rule is fix
 5. Re-run the selected configuration from a clean Kaggle session, then regenerate the local submission.parquet smoke artifact. Formal submission remains gated separately.
 
 Stop criteria: any group overlap, OOF coverage failure, nonzero baseline exit, runtime beyond the competition limit, or missing evidence artifact blocks promotion.
+
+
+Build 03 runner correction: the notebook now executes one explicit sensitivity grid, records every candidate from `e03_results.json`, and selects the winner by grouped OOF Balanced Accuracy with elapsed-time tie-break. Duplicate pseudo-config runs were removed.
