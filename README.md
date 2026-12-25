@@ -53,3 +53,16 @@ The fail-closed notebook was re-audited and re-run after fixing embedded-string 
 ## Build 02.6 submission smoke test
 
 Local smoke test completed without Kaggle submission: `submission.parquet` exists, 1,749 bytes, columns exactly `id` and `model`, 3 rows, zero nulls, and unique IDs. This is a format/runtime check only; it is not a competition submission or leaderboard result.
+
+
+## Build 03 — competition-strength experiments
+
+Build 03 is an offline, evidence-first ablation stage. The selection rule is fixed before reading any leaderboard result:
+
+1. Keep StratifiedGroupKFold(n_splits=5, random_state=42) and the existing prompt_id grouping.
+2. Compare the locked baseline against character n-gram ranges (2,4), (2,5), (3,5), word n-grams on/off, min_df in {1,2}, and LinearSVC C in {0.5,1.0,2.0}.
+3. Record OOF balanced accuracy, fold mean/std, per-class recall, group leakage checks, runtime, and artifact hashes for every run.
+4. Select only by grouped OOF performance with a stability tie-breaker; public leaderboard feedback is excluded from tuning.
+5. Re-run the selected configuration from a clean Kaggle session, then regenerate the local submission.parquet smoke artifact. Formal submission remains gated separately.
+
+Stop criteria: any group overlap, OOF coverage failure, nonzero baseline exit, runtime beyond the competition limit, or missing evidence artifact blocks promotion.
