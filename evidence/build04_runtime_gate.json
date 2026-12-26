@@ -1,0 +1,34 @@
+{
+  "project": "COAI Name That LLM",
+  "build": "04",
+  "source": "Kaggle private notebook runtime",
+  "notebook": "notebook978e9d2307",
+  "environment": {
+    "private": true,
+    "accelerator": "None",
+    "internet": "Off"
+  },
+  "build03": {
+    "run_id": "20261226T223640Z",
+    "elapsed_sec": 343.9637819,
+    "gates": {"E01": "PASS", "E02": "PASS", "E03": "PASS"},
+    "best_model": {"char_ngram": [2, 4], "min_df": 2, "C": 1.0},
+    "oof_balanced_accuracy": 0.31078299776286356,
+    "fold_std": 0.015220973266207615,
+    "leaderboard_tuning": false
+  },
+  "build04": {
+    "verdict": "PASS",
+    "submission_columns": ["id", "model"],
+    "submission_rows": 3,
+    "submission_nulls": 0,
+    "submission_ids_unique": true,
+    "official_submit": false,
+    "submit_allowed": false
+  },
+  "limitations": [
+    "The attached runtime test file contained 3 rows.",
+    "The Parquet artifact is a real-model smoke artifact, not a complete official submission."
+  ],
+  "verdict": "HOLD_FOR_OFFICIAL_SUBMISSION"
+}
