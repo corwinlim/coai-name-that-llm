@@ -186,3 +186,8 @@ Stop and keep the project HOLD if any schema mismatch, group overlap, OOF covera
 **2:20–2:45 — Reproducibility.** Show the GitHub commit, README reproduction path, Evidence ZIP, and Build 04 final gate.
 
 **2:45–3:00 — Boundaries.** State that no leaderboard tuning, public Notebook, raw-data release, production deployment, or competition submission is performed in the demo.
+
+
+## Runtime handoff lock
+
+For the final Name That LLM runtime gate, use only `COAI_Build025_Kaggle_FailClosed.ipynb` at the current `main` revision. The verified Notebook blob SHA is `562b0541ed81a1a107ba591cb3f5de26dfc83d47`. Do not reuse an older Kaggle draft or mix receipts from different runs. Required outputs are `build03_ablation/<run_id>/build03_ablation_status.json`, `build04_final_gate.json`, the Evidence ZIP, and the local submission smoke artifact. Formal submission remains disabled.
