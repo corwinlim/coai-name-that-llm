@@ -69,3 +69,8 @@ Stop criteria: any group overlap, OOF coverage failure, nonzero baseline exit, r
 
 
 Build 03 runner correction: the notebook now executes one explicit sensitivity grid, records every candidate from `e03_results.json`, and selects the winner by grouped OOF Balanced Accuracy with elapsed-time tie-break. Duplicate pseudo-config runs were removed.
+
+
+## Build 03 runtime acceptance
+
+Promotion requires one clean Kaggle run with Internet off and CPU only. The run must emit `build03_ablation_status.json` containing a unique UTC `run_id`, all valid sensitivity candidates, the selected candidate, elapsed runtime, and strict E01/E02/E03 gate snapshot. Any submission artifact, missing candidate, invalid score, nonzero baseline, or non-PASS gate blocks promotion. Build 04 may begin only after this receipt is independently inspected.
