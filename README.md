@@ -74,3 +74,12 @@ Build 03 runner correction: the notebook now executes one explicit sensitivity g
 ## Build 03 runtime acceptance
 
 Promotion requires one clean Kaggle run with Internet off and CPU only. The run must emit `build03_ablation_status.json` containing a unique UTC `run_id`, all valid sensitivity candidates, the selected candidate, elapsed runtime, and strict E01/E02/E03 gate snapshot. Any submission artifact, missing candidate, invalid score, nonzero baseline, or non-PASS gate blocks promotion. Build 04 may begin only after this receipt is independently inspected.
+
+
+## Optimized Build 03 execution prompt
+
+Use this prompt when starting a clean Kaggle run:
+
+> Execute COAI Build 03 in the attached official environment. Keep the Notebook private, accelerator CPU/None, and Internet disabled. Run the existing E01-E03 pipeline first. Stop immediately if schema, group isolation, OOF coverage, baseline exit, or strict gate checks fail. If and only if E01/E02/E03 are strict PASS, run the controlled sensitivity grid once in a fresh UTC run directory. Record every valid candidate with grouped OOF Balanced Accuracy, fold scores, fold mean/std, runtime, and artifact hashes. Select by highest grouped OOF Balanced Accuracy, then lowest fold standard deviation, then lowest runtime. Never use leaderboard feedback, never create a submission artifact during Build 03, and never upload or submit anything. Emit `build03_ablation_status.json`; the final response must report PASS/HOLD/NO-GO, evidence paths, candidate count, selected configuration, uncertainty summary, and stop criteria.
+
+This prompt is operationally bounded: it separates validation, ablation, selection, and submission, and makes failure behavior explicit.
