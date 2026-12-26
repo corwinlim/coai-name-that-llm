@@ -132,3 +132,20 @@ Until all boxes have evidence, the honest status is `BUILD COMPLETE / HACKATHON 
 5. Keep the submission switch disabled during the demo.
 
 The summary is an evidence visualization, not a production prediction service and not a clinical decision tool. It must display `HOLD` when the real receipt is missing.
+
+
+## Architecture
+
+```mermaid
+flowchart LR
+    A[Official train/test data] --> B[Schema and leakage audit]
+    B --> C[Prompt-grouped 5-fold CV]
+    C --> D[OOF Balanced Accuracy]
+    D --> E[Controlled sensitivity grid]
+    E --> F[Fold stability and uncertainty]
+    F --> G[Build 04 final gate]
+    G --> H[Demo evidence summary]
+    G -. blocked by default .-> I[Kaggle submission]
+```
+
+The default path terminates at evidence and demo output. Submission is deliberately a separate, disabled action.
