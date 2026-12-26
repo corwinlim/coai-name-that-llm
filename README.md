@@ -105,3 +105,19 @@ The notebook now emits `build04_final_gate.json`. It checks for a real Build 03 
 
 
 Latest fail/hold repair: Build 03 now writes the strict E01/E02/E03 gate snapshot into `build03_ablation_status.json`, matching the Build 04 reader contract. Without this field Build 04 correctly held; after this fix the runtime gate can evaluate the real receipt instead of failing on a schema gap.
+
+
+## Hackathon 100% completion checklist
+
+The project is considered complete only when every item below has evidence:
+
+- [ ] Build 03 clean Kaggle run completed with strict E01/E02/E03 PASS.
+- [ ] `build03_ablation_status.json` contains valid candidates, selected configuration, fold scores, fold stability, runtime, and gate snapshot.
+- [ ] Build 04 returns PASS with a valid Evidence ZIP and submission smoke contract.
+- [ ] No Kaggle submission or leaderboard tuning is performed before explicit release authorization.
+- [ ] A demo-facing result view exists: prediction summary, per-class recall, confusion matrix, and uncertainty summary.
+- [ ] README contains a one-command/one-notebook reproduction path, architecture diagram, limitations, and data boundary.
+- [ ] Demo video and final presentation explain the problem, method, evidence gates, result, and limitations.
+- [ ] Final handoff records repository commit SHA, evidence filenames, runtime, selected configuration, and unresolved risks.
+
+Until all boxes have evidence, the honest status is `BUILD COMPLETE / HACKATHON SHIP HOLD`.
