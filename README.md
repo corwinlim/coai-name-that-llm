@@ -83,3 +83,17 @@ Use this prompt when starting a clean Kaggle run:
 > Execute COAI Build 03 in the attached official environment. Keep the Notebook private, accelerator CPU/None, and Internet disabled. Run the existing E01-E03 pipeline first. Stop immediately if schema, group isolation, OOF coverage, baseline exit, or strict gate checks fail. If and only if E01/E02/E03 are strict PASS, run the controlled sensitivity grid once in a fresh UTC run directory. Record every valid candidate with grouped OOF Balanced Accuracy, fold scores, fold mean/std, runtime, and artifact hashes. Select by highest grouped OOF Balanced Accuracy, then lowest fold standard deviation, then lowest runtime. Never use leaderboard feedback, never create a submission artifact during Build 03, and never upload or submit anything. Emit `build03_ablation_status.json`; the final response must report PASS/HOLD/NO-GO, evidence paths, candidate count, selected configuration, uncertainty summary, and stop criteria.
 
 This prompt is operationally bounded: it separates validation, ablation, selection, and submission, and makes failure behavior explicit.
+
+
+## Build-to-Ship release gate
+
+Ship is complete only when all of the following are evidenced:
+
+- Build 03 runtime receipt exists and reports strict E01/E02/E03 PASS.
+- The selected candidate includes grouped OOF Balanced Accuracy, fold scores, fold mean/std, runtime, and uncertainty summary.
+- A clean rerun reproduces the selected configuration without leaderboard tuning.
+- Submission smoke format is validated locally, but no competition upload is performed in this phase.
+- Repository contains code, README, gate definitions, and reproducibility instructions only; no Kaggle raw data, private outputs, credentials, or submission artifact is committed.
+- The final handoff states the exact commit SHA, evidence receipt names, unresolved HOLD items, and explicit NO-GO submission status.
+
+Ship status remains HOLD until the real Build 03 receipt is available. This is an evidence boundary, not a code-completeness claim.
