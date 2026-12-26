@@ -171,3 +171,18 @@ The default path terminates at evidence and demo output. Submission is deliberat
 ### Stop conditions
 
 Stop and keep the project HOLD if any schema mismatch, group overlap, OOF coverage failure, invalid candidate score, runtime violation, missing archive, or submission contract failure appears.
+
+
+## 3-minute demo script
+
+**0:00–0:30 — Problem.** Show the 18-class Name That LLM task and explain why prompt-level grouping matters.
+
+**0:30–1:10 — Method.** Show the private CPU/Internet-off Notebook, schema audit, `prompt_id` grouped CV, and Balanced Accuracy definition.
+
+**1:10–1:50 — Evidence.** Open `build03_ablation_status.json` and show candidate count, selected configuration, fold scores, fold standard deviation, runtime, and gate snapshot.
+
+**1:50–2:20 — Product artifact.** Open `COAI_Build03_Demo_Summary.html` and show the judge-facing summary. Explain that missing evidence renders HOLD.
+
+**2:20–2:45 — Reproducibility.** Show the GitHub commit, README reproduction path, Evidence ZIP, and Build 04 final gate.
+
+**2:45–3:00 — Boundaries.** State that no leaderboard tuning, public Notebook, raw-data release, production deployment, or competition submission is performed in the demo.
