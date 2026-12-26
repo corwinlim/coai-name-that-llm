@@ -23,6 +23,8 @@ jobs:
 
           notebook = json.loads(Path('COAI_Build025_Kaggle_FailClosed.ipynb').read_text())
           assert notebook.get('nbformat', 0) >= 4
+          source = '\n'.join(''.join(cell.get('source', [])) for cell in notebook['cells'])
+          assert "submission.to_parquet(WORK/'submission.parquet',index=False)" in source
           gate = json.loads(Path('evidence/build04_runtime_gate.json').read_text())
           assert gate['verdict'] == 'HOLD_FOR_OFFICIAL_SUBMISSION'
           assert gate['build04']['submit_allowed'] is False
