@@ -1,0 +1,32 @@
+name: Repository integrity
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate repository artifacts
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          notebook = json.loads(Path('COAI_Build025_Kaggle_FailClosed.ipynb').read_text())
+          assert notebook.get('nbformat', 0) >= 4
+          gate = json.loads(Path('evidence/build04_runtime_gate.json').read_text())
+          assert gate['verdict'] == 'HOLD_FOR_OFFICIAL_SUBMISSION'
+          assert gate['build04']['submit_allowed'] is False
+          assert gate['build04']['official_submit'] is False
+          assert Path('docs/runtime_gate_build04.md').is_file()
+          print('repository integrity: PASS')
+          PY
