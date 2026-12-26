@@ -121,3 +121,14 @@ The project is considered complete only when every item below has evidence:
 - [ ] Final handoff records repository commit SHA, evidence filenames, runtime, selected configuration, and unresolved risks.
 
 Until all boxes have evidence, the honest status is `BUILD COMPLETE / HACKATHON SHIP HOLD`.
+
+
+## Demo flow
+
+1. Run the private Kaggle Notebook with Internet disabled and CPU/None accelerator.
+2. Inspect `build03_ablation_status.json` and `build04_final_gate.json` before viewing any score.
+3. Open `COAI_Build03_Demo_Summary.html` for the judge-facing evidence summary.
+4. Show the selected configuration, candidate count, fold stability, runtime, and explicit limitations.
+5. Keep the submission switch disabled during the demo.
+
+The summary is an evidence visualization, not a production prediction service and not a clinical decision tool. It must display `HOLD` when the real receipt is missing.
