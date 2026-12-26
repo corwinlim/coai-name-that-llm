@@ -103,6 +103,10 @@ Ship status remains HOLD until the real Build 03 receipt is available. This is a
 
 The notebook now emits `build04_final_gate.json`. It checks for a real Build 03 receipt, candidate count, uncertainty summary, local `submission.parquet` schema, row/null/ID integrity, and explicitly records `submit_allowed=false`. Build 04 never uploads, submits, or changes competition state. A PASS here means submission readiness evidence is complete; it is not a Kaggle submission receipt.
 
+### Latest runtime evidence
+
+The latest private Kaggle runtime is summarized in [`docs/runtime_gate_build04.md`](docs/runtime_gate_build04.md), with a machine-readable copy at [`evidence/build04_runtime_gate.json`](evidence/build04_runtime_gate.json). Build 03 and Build 04 passed their local gates, but the attached runtime exposed a 3-row test file. The resulting Parquet is therefore a real-model smoke artifact only; official submission remains blocked until the full official test contract is independently verified.
+
 
 Latest fail/hold repair: Build 03 now writes the strict E01/E02/E03 gate snapshot into `build03_ablation_status.json`, matching the Build 04 reader contract. Without this field Build 04 correctly held; after this fix the runtime gate can evaluate the real receipt instead of failing on a schema gap.
 
