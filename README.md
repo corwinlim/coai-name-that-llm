@@ -149,3 +149,25 @@ flowchart LR
 ```
 
 The default path terminates at evidence and demo output. Submission is deliberately a separate, disabled action.
+
+
+## Judge-facing acceptance summary
+
+### What is proven
+
+- The pipeline uses prompt-grouped cross-validation and checks group leakage and OOF coverage.
+- Balanced Accuracy is computed with a fixed 18-class denominator.
+- Sensitivity selection is separated from leaderboard feedback.
+- Evidence artifacts are hashed and guarded by fail-closed gates.
+- Submission formatting is smoke-tested locally without uploading.
+
+### What is not claimed
+
+- No hidden-test accuracy is claimed before an official evaluation.
+- No clinical, production, or safety claim is made.
+- A high OOF score alone is not treated as proof of generalization.
+- A valid Parquet file is not treated as a Kaggle submission receipt.
+
+### Stop conditions
+
+Stop and keep the project HOLD if any schema mismatch, group overlap, OOF coverage failure, invalid candidate score, runtime violation, missing archive, or submission contract failure appears.
