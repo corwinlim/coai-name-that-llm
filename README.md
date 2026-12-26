@@ -97,3 +97,8 @@ Ship is complete only when all of the following are evidenced:
 - The final handoff states the exact commit SHA, evidence receipt names, unresolved HOLD items, and explicit NO-GO submission status.
 
 Ship status remains HOLD until the real Build 03 receipt is available. This is an evidence boundary, not a code-completeness claim.
+
+
+## Build 04 — final submission gate
+
+The notebook now emits `build04_final_gate.json`. It checks for a real Build 03 receipt, candidate count, uncertainty summary, local `submission.parquet` schema, row/null/ID integrity, and explicitly records `submit_allowed=false`. Build 04 never uploads, submits, or changes competition state. A PASS here means submission readiness evidence is complete; it is not a Kaggle submission receipt.
