@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Competition data and generated runtime artifacts
+data/raw/
+data/processed/
+submission.parquet
+COAI_Build025_Kaggle_Evidence.zip
